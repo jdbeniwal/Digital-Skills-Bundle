@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Skills Mega Bundle — Learn. Build. Grow.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ===================================================================
+   DESIGN TOKENS — edit colors, spacing, radius, shadows here
+   =================================================================== */
+:root{
+  --bg: #F8F9FC;
+  --bg-alt: #F1F2FB;
+  --surface: #FFFFFF;
+  --ink: #12131C;
+  --ink-soft: #5B5D70;
+  --ink-faint: #8A8CA0;
+  --border: #E7E8F2;
+  --border-soft: #EFF0F8;
+
+  --primary: #4F46E5;
+  --primary-dark: #3730A3;
+  --secondary: #7C3AED;
+  --primary-tint: #EEEDFE;
+
+  --gold: #B8860B;
+  --gold-soft: #F6E9C9;
+
+  --success: #17A34A;
+  --success-tint: #EAFBF1;
+
+  --dark-bg: #10112A;
+  --dark-surface: #1B1D3E;
+  --dark-border: #30325A;
+  --dark-ink-soft: #ADAFCB;
+
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --shadow-sm: 0 1px 2px rgba(18,19,28,0.04), 0 1px 3px rgba(18,19,28,0.05);
+  --shadow-md: 0 10px 28px rgba(18,19,28,0.07);
+  --shadow-lg: 0 24px 60px -12px rgba(79,70,229,0.32);
+  --shadow-hover: 0 20px 40px -10px rgba(18,19,28,0.14);
+
+  --font-display: 'Sora', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --container: 1180px;
+  --section-pad-y: 104px;
+  --section-pad-x: 24px;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+.container{ max-width: var(--container); margin:0 auto; padding: 0 var(--section-pad-x); }
+section{ padding: var(--section-pad-y) 0; position:relative; }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+  color: var(--primary); background: var(--primary-tint);
+  padding:7px 16px; border-radius:999px; margin-bottom:20px;
+}
+.section-head{ text-align:center; max-width:640px; margin:0 auto 56px; }
+.section-head h2{
+  font-family: var(--font-display); font-weight:800; font-size:clamp(28px,3.6vw,42px);
+  line-height:1.18; letter-spacing:-0.02em; margin:0 0 14px; color:var(--ink);
+}
+.section-head p{ font-size:16.5px; line-height:1.65; color:var(--ink-soft); margin:0; }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:16px 30px; border-radius:12px; font-family:var(--font-body);
+  font-size:15px; font-weight:700; letter-spacing:0.02em; text-decoration:none;
+  cursor:pointer; border:1.5px solid transparent; transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  white-space:nowrap;
+}
+.btn:active{ transform:translateY(0) !important; }
+.btn-primary{
+  background:linear-gradient(135deg, var(--primary), var(--secondary));
+  color:#fff; box-shadow:0 14px 30px -8px rgba(79,70,229,0.55);
+}
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -8px rgba(79,70,229,0.62); }
+.btn-secondary{
+  background:var(--surface); color:var(--ink); border-color:var(--border);
+}
+.btn-secondary:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:#D9D8E6; }
+.btn-block{ width:100%; }
+
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+  *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+}
+
+/* ===================================================================
+   TOP BAR
+   =================================================================== */
+.topbar{
+  background:rgba(248,249,252,0.85); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-soft);
+}
+.topbar-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px var(--section-pad-x); max-width:var(--container); margin:0 auto;
+}
+.brand{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:16px; color:var(--ink); text-decoration:none;}
+.brand-mark{
+  width:32px; height:32px; border-radius:9px;
+  background:linear-gradient(135deg, var(--primary), var(--secondary));
+  display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; font-weight:800;
+}
+.topbar .btn{ padding:11px 20px; font-size:13.5px; }
+
+/* ===================================================================
+   LAUNCH PRICE STRIP
+   =================================================================== */
+.sticky-head{ position:sticky; top:0; z-index:60; }
+.offer-strip{
+  background:linear-gradient(90deg, var(--primary-dark), var(--secondary));
+  color:#fff; text-align:center; padding:9px var(--section-pad-x);
+  font-size:13px; font-weight:600;
+}
+@media (max-width:520px){
+  .offer-strip{ font-size:11.5px; padding:8px 14px; }
+}
+
+/* ===================================================================
+   COUNTDOWN TIMER
+   =================================================================== */
+.countdown-timer{
+  display:inline-flex; align-items:center; gap:10px; font-family:var(--font-body);
+}
+.countdown-timer .ct-label{ font-weight:700; font-size:13px; }
+.countdown-timer .ct-clock{
+  display:inline-flex; gap:4px; font-family:var(--font-display); font-weight:800;
+  font-variant-numeric:tabular-nums; letter-spacing:0.02em;
+}
+.countdown-timer .ct-clock span.unit{
+  display:inline-block; min-width:2ch; text-align:center;
+}
+.ct-strip{ color:#fff; }
+.ct-strip .ct-clock span.unit{ background:rgba(255,255,255,0.18); border-radius:6px; padding:2px 6px; font-size:13px; }
+.ct-light{ background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-sm); border-radius:999px; padding:10px 20px; }
+.ct-light .ct-label{ color:var(--ink-soft); }
+.ct-light .ct-clock span.unit{ background:var(--primary-tint); color:var(--primary); border-radius:6px; padding:3px 8px; font-size:14px; }
+.ct-dark{ background:rgba(255,255,255,0.06); border:1px solid var(--dark-border); border-radius:999px; padding:10px 20px; }
+.ct-dark .ct-label{ color:var(--dark-ink-soft); }
+.ct-dark .ct-clock{ color:#fff; }
+.ct-dark .ct-clock span.unit{ background:rgba(255,255,255,0.1); border-radius:6px; padding:3px 8px; font-size:14px; }
+.pricing-timer-wrap{ display:flex; justify-content:center; margin-bottom:32px; }
+.final-timer-wrap{ display:flex; justify-content:center; margin-bottom:26px; }
+
+/* ===================================================================
+   TRUST STRIP (near pricing)
+   =================================================================== */
+.trust-strip{
+  display:flex; align-items:center; justify-content:center; gap:28px; flex-wrap:wrap;
+  margin:0 0 40px; padding:14px 22px; background:var(--surface); border:1px solid var(--border);
+  border-radius:999px; box-shadow:var(--shadow-sm); max-width:fit-content; margin-left:auto; margin-right:auto;
+}
+.trust-strip-item{ display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:600; color:var(--ink-soft); }
+@media (max-width:560px){ .trust-strip{ gap:16px 22px; padding:14px 18px; } }
+
+/* ===================================================================
+   MOBILE STICKY CTA
+   =================================================================== */
+.mobile-sticky-cta{ display:none; }
+@media (max-width:640px){
+  .mobile-sticky-cta{
+    display:flex; align-items:center; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:65;
+    background:var(--surface); border-top:1px solid var(--border); box-shadow:0 -8px 24px rgba(18,19,28,0.08);
+    padding:10px 14px; padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  }
+  .mobile-sticky-cta .msc-info{ flex:1; min-width:0; }
+  .mobile-sticky-cta .msc-price{ font-family:var(--font-display); font-weight:800; font-size:15px; color:var(--ink); }
+  .mobile-sticky-cta .msc-sub{ font-size:11px; color:var(--ink-faint); font-weight:600; }
+  .mobile-sticky-cta .btn{ padding:11px 18px; font-size:13px; white-space:nowrap; }
+  body{ padding-bottom:64px; }
+}
+
+/* ===================================================================
+   1. HERO
+   =================================================================== */
+.hero{ padding-top:76px; padding-bottom:90px; overflow:hidden; isolation:isolate; }
+.hero::before{
+  content:""; position:absolute; top:-200px; right:-220px; width:640px; height:640px;
+  background:radial-gradient(circle, #EDEBFF 0%, transparent 70%); z-index:-1;
+}
+.hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+.hero-badge{
+  display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
+  letter-spacing:0.06em; text-transform:uppercase; color:var(--primary);
+  background:var(--primary-tint); padding:8px 16px; border-radius:999px; margin-bottom:24px;
+}
+.lifetime-badge{
+  display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700;
+  color:#8A5A00; background:linear-gradient(90deg,#FFF3D6,#FDE8B8);
+  border:1px solid #F0CE84; padding:8px 16px; border-radius:999px;
+  margin-left:10px; margin-bottom:24px;
+}
+@media (max-width:520px){
+  .lifetime-badge{ margin-left:0; margin-top:-10px; display:flex; width:fit-content; }
+}
+.hero h1{
+  font-family:var(--font-display); font-weight:800; font-size:clamp(34px,4.6vw,54px);
+  line-height:1.12; letter-spacing:-0.02em; margin:0 0 20px; color:var(--ink);
+}
+.hero-tagline{
+  display:inline-block; font-family:var(--font-display); font-weight:700; font-size:14px;
+  color:var(--secondary); margin-bottom:14px; letter-spacing:0.02em;
+}
+.hero p.subhead{ font-size:17.5px; line-height:1.7; color:var(--ink-soft); margin:0 0 30px; max-width:540px; }
+.hero-points{ list-style:none; padding:0; margin:0 0 36px; display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; max-width:480px; }
+.hero-points li{ display:flex; align-items:center; gap:9px; font-size:14.5px; font-weight:600; color:var(--ink); }
+.hero-points .tick{ color:var(--success); font-weight:800; }
+.hero-ctas{ display:flex; flex-wrap:wrap; gap:14px; }
+
+/* hero dashboard visual */
+.hero-visual{ position:relative; }
+.dashboard{
+  background:var(--surface); border:1px solid var(--border); border-radius:24px;
+  box-shadow: 0 30px 80px -20px rgba(30,20,90,0.18);
+  padding:22px; position:relative;
+}
+.dashboard-topbar{ display:flex; align-items:center; gap:6px; margin-bottom:16px; padding-left:2px; }
+.dashboard-topbar span{ width:9px; height:9px; border-radius:50%; background:#E2E3EE; flex-shrink:0; }
+.dashboard-title{ font-family:var(--font-display); font-weight:700; font-size:13px; color:var(--ink-soft); margin-left:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1; }
+.dashboard-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.tile{
+  background:var(--bg-alt); border:1px solid var(--border-soft); border-radius:14px;
+  padding:14px 10px; text-align:center; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.tile:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:#DAD8F5; }
+.tile .tile-icon{ font-size:20px; display:block; margin-bottom:8px; }
+.tile .tile-label{ font-size:11px; font-weight:600; color:var(--ink-soft); line-height:1.3; }
+.tile.active{
+  background:linear-gradient(160deg, var(--primary-tint), #fff);
+  border-color:#C9C4FA; box-shadow:0 10px 24px -8px rgba(79,70,229,0.3);
+}
+.tile.active .tile-label{ color:var(--primary); }
+.dashboard-progress{ margin-top:18px; background:var(--bg-alt); border-radius:12px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; }
+.dashboard-progress .p-label{ font-size:12.5px; font-weight:600; color:var(--ink-soft); }
+.dashboard-progress .p-bar{ flex:1; height:6px; border-radius:6px; background:#E4E4F1; margin:0 14px; overflow:hidden; }
+.dashboard-progress .p-bar i{ display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--primary),var(--secondary)); border-radius:6px; }
+.floating-chip{
+  position:absolute; background:var(--surface); border:1px solid var(--border);
+  border-radius:14px; padding:10px 14px; box-shadow:var(--shadow-md); display:flex; align-items:center; gap:8px;
+  font-size:12.5px; font-weight:700; color:var(--ink);
+}
+.chip-1{ top:-18px; right:12px; }
+.chip-2{ bottom:-16px; left:-14px; }
+
+@media (max-width:980px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .hero-visual{ order:2; margin-top:12px; }
+  .hero-content{ order:1; }
+  .hero-points{ grid-template-columns:1fr 1fr; max-width:none; }
+}
+@media (max-width:520px){
+  .hero-points{ grid-template-columns:1fr; }
+  .hero-ctas .btn{ width:100%; }
+  .dashboard{ padding:18px; }
+  .dashboard-title{ font-size:11.5px; }
+  .floating-chip{ font-size:11px; padding:8px 12px; }
+  .chip-1{ top:-14px; right:6px; }
+  .chip-2{ bottom:-12px; left:-8px; }
+}
+
+/* ===================================================================
+   2. TRUST BAR
+   =================================================================== */
+.trust-bar{ padding:34px 0; background:var(--surface); border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft); }
+.trust-row{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:36px; }
+.trust-item{ display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; color:var(--ink); }
+.trust-item .tick{
+  width:24px; height:24px; border-radius:50%; background:var(--success-tint); color:var(--success);
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; flex-shrink:0;
+}
+@media (max-width:640px){
+  .trust-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px 14px; }
+}
+
+/* ===================================================================
+   3. PROBLEM -> SOLUTION
+   =================================================================== */
+.compare-grid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:44px; }
+.compare-card{ border-radius:var(--radius-lg); padding:34px 30px; border:1px solid var(--border); }
+.compare-card.old{ background:var(--surface); }
+.compare-card.smart{ background:linear-gradient(165deg,#FCFBFF,#FFFFFF); border:1.5px solid #DAD5FA; box-shadow:var(--shadow-md); }
+.compare-title{ font-family:var(--font-display); font-weight:700; font-size:14px; letter-spacing:0.05em; text-transform:uppercase; margin:0 0 20px; }
+.compare-card.old .compare-title{ color:var(--ink-faint); }
+.compare-card.smart .compare-title{ color:var(--primary); }
+.compare-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+.compare-list li{ display:flex; gap:10px; align-items:flex-start; font-size:14.5px; line-height:1.5; }
+.compare-card.old .compare-list li::before{ content:"✕"; color:#C9455A; font-weight:700; flex-shrink:0; }
+.compare-card.smart .compare-list li::before{ content:"✓"; color:var(--success); font-weight:800; flex-shrink:0; }
+.compare-highlight{
+  text-align:center; margin-top:44px; font-family:var(--font-display); font-weight:700;
+  font-size:clamp(18px,2.4vw,24px); color:var(--ink);
+  padding:22px; border-radius:var(--radius-md); background:var(--primary-tint);
+}
+@media (max-width:760px){ .compare-grid{ grid-template-columns:1fr; } }
+
+/* ===================================================================
+   4. COURSE CURRICULUM
+   =================================================================== */
+.course-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.course-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:30px 26px; display:flex; flex-direction:column; height:100%;
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.course-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-hover); border-color:#DAD8F5; }
+.course-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.course-num{ font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--ink-faint); letter-spacing:0.04em; }
+.course-icon{
+  width:46px; height:46px; border-radius:13px; background:var(--primary-tint);
+  display:flex; align-items:center; justify-content:center; font-size:21px;
+}
+.course-card h3{ font-family:var(--font-display); font-weight:700; font-size:18px; margin:0 0 10px; color:var(--ink); }
+.course-card p{ font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0 0 22px; flex-grow:1; }
+.course-link{ font-size:13.5px; font-weight:700; color:var(--primary); display:inline-flex; align-items:center; gap:6px; text-decoration:none; cursor:pointer; }
+.course-link svg{ transition:transform .2s ease; }
+.course-card:hover .course-link svg{ transform:translateX(3px); }
+
+@media (max-width:980px){ .course-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:620px){ .course-grid{ grid-template-columns:1fr; } }
+
+/* ===================================================================
+   5. BONUS SECTION
+   =================================================================== */
+.bonus-section{ background:var(--bg-alt); }
+.bonus-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.bonus-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:28px 26px; transition:transform .3s ease, box-shadow .3s ease;
+}
+.bonus-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-hover); }
+.bonus-flag{
+  display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.05em;
+  text-transform:uppercase; color:var(--gold); background:var(--gold-soft); padding:5px 12px; border-radius:999px; margin-bottom:16px;
+}
+.bonus-card h3{ font-family:var(--font-display); font-weight:700; font-size:16.5px; margin:0 0 10px; color:var(--ink); }
+.bonus-card p{ font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0; }
+@media (max-width:980px){ .bonus-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:620px){ .bonus-grid{ grid-template-columns:1fr; } }
+
+/* ===================================================================
+   6. WHO IS THIS FOR
+   =================================================================== */
+.audience-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.audience-card{
+  text-align:center; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:34px 24px; transition:transform .3s ease, box-shadow .3s ease;
+}
+.audience-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-hover); }
+.audience-emoji{ font-size:32px; margin-bottom:16px; display:block; }
+.audience-card h3{ font-family:var(--font-display); font-weight:700; font-size:16px; margin:0 0 8px; }
+.audience-card p{ font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0; }
+@media (max-width:980px){ .audience-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .audience-grid{ grid-template-columns:1fr; } }
+
+/* ===================================================================
+   7. HOW IT WORKS
+   =================================================================== */
+.steps-row{ display:flex; align-items:flex-start; justify-content:center; gap:0; position:relative; }
+.step{ flex:1; text-align:center; padding:0 24px; position:relative; }
+.step-num{
+  width:56px; height:56px; margin:0 auto 20px; border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--secondary)); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-display);
+  font-weight:800; font-size:18px; box-shadow:0 12px 26px -8px rgba(79,70,229,0.5); position:relative; z-index:2;
+}
+.step h3{ font-family:var(--font-display); font-weight:700; font-size:17px; margin:0 0 8px; }
+.step p{ font-size:14.5px; color:var(--ink-soft); line-height:1.6; margin:0; max-width:230px; margin-inline:auto; }
+.step-connector{ position:absolute; top:28px; left:calc(50% + 50px); width:calc(100% - 100px); height:2px; background:var(--border); z-index:1; }
+.step:last-child .step-connector{ display:none; }
+.steps-cta{ text-align:center; margin-top:52px; }
+@media (max-width:820px){
+  .steps-row{ flex-direction:column; gap:40px; }
+  .step-connector{ display:none; }
+}
+
+/* ===================================================================
+   8. WHY CHOOSE
+   =================================================================== */
+.why-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center; }
+.why-visual{
+  background:linear-gradient(160deg,var(--primary-tint),#fff); border:1px solid #DAD5FA; border-radius:var(--radius-lg);
+  padding:38px; box-shadow:var(--shadow-md); text-align:center;
+}
+.why-visual .big-num{ font-family:var(--font-display); font-weight:800; font-size:64px; color:var(--primary); line-height:1; }
+.why-visual .big-label{ font-size:14.5px; font-weight:600; color:var(--ink-soft); margin-top:10px; }
+.why-visual .mini-row{ display:flex; justify-content:center; gap:10px; margin-top:26px; flex-wrap:wrap; }
+.why-visual .mini-pill{ background:#fff; border:1px solid var(--border); border-radius:999px; padding:7px 14px; font-size:12px; font-weight:600; color:var(--ink-soft); }
+.benefit-list{ display:flex; flex-direction:column; gap:26px; }
+.benefit-item{ display:flex; gap:18px; }
+.benefit-index{ font-family:var(--font-display); font-weight:800; font-size:14px; color:var(--primary); flex-shrink:0; width:32px; }
+.benefit-item h3{ font-family:var(--font-display); font-weight:700; font-size:16.5px; margin:0 0 6px; }
+.benefit-item p{ font-size:14.5px; color:var(--ink-soft); line-height:1.6; margin:0; }
+@media (max-width:900px){ .why-grid{ grid-template-columns:1fr; } .why-visual{ order:2; } }
+
+/* ===================================================================
+   9. VALUE STACK
+   =================================================================== */
+.value-section{ background:var(--bg-alt); }
+.value-box{
+  max-width:760px; margin:0 auto; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:44px 40px; box-shadow:var(--shadow-md);
+}
+.value-list{ list-style:none; margin:0 0 30px; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px 24px; }
+.value-list li{ display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; color:var(--ink); }
+.value-list .tick{ color:var(--success); font-weight:800; flex-shrink:0; }
+.value-highlight{
+  text-align:center; font-family:var(--font-display); font-weight:700; font-size:16.5px;
+  color:var(--primary); background:var(--primary-tint); padding:16px; border-radius:var(--radius-md); margin-bottom:28px;
+}
+.value-box .btn{ display:flex; }
+@media (max-width:560px){ .value-list{ grid-template-columns:1fr; } .value-box{ padding:32px 22px; } }
+
+/* ===================================================================
+   9B. WHY STUDENTS CHOOSE THIS BUNDLE
+   =================================================================== */
+.testimonial-section{ background:var(--bg); }
+.testimonial-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.testimonial-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:30px 26px; display:flex; flex-direction:column; transition:transform .3s ease, box-shadow .3s ease;
+}
+.testimonial-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-hover); }
+.wc-icon{
+  width:46px; height:46px; border-radius:13px; background:var(--primary-tint);
+  display:flex; align-items:center; justify-content:center; font-size:21px; margin-bottom:16px;
+}
+.testimonial-card h3{ font-family:var(--font-display); font-weight:700; font-size:16.5px; margin:0 0 10px; color:var(--ink); }
+.testimonial-card p{ font-size:14px; line-height:1.65; color:var(--ink-soft); margin:0; }
+@media (max-width:980px){ .testimonial-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .testimonial-grid{ grid-template-columns:1fr; } }
+
+/* ===================================================================
+   10. PRICING (kept consistent with approved design)
+   =================================================================== */
+.reviews-section{ background:var(--bg-alt); }
+.reviews-grid{ display:grid; grid-template-columns:repeat(8,1fr); gap:16px; }
+.review-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:20px 16px; box-shadow:var(--shadow-sm); transition:transform .25s ease, box-shadow .25s ease;
+  display:flex; flex-direction:column; gap:10px;
+}
+.review-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-hover); }
+.review-stars{ color:var(--gold); font-size:13px; letter-spacing:1px; }
+.review-card p{ font-size:12.5px; line-height:1.55; color:var(--ink-soft); margin:0; flex:1; }
+.review-person{ display:flex; align-items:center; gap:8px; margin-top:4px; }
+.review-avatar{
+  width:30px; height:30px; border-radius:50%; flex:none;
+  background:linear-gradient(135deg, var(--primary), var(--secondary));
+  color:#fff; font-family:var(--font-display); font-weight:700; font-size:12px;
+  display:flex; align-items:center; justify-content:center;
+}
+.review-person h4{ margin:0; font-size:12.5px; font-weight:700; color:var(--ink); }
+.review-person span{ display:block; font-size:10.5px; color:var(--ink-faint); font-weight:600; }
+@media (max-width:1080px){ .reviews-grid{ grid-template-columns:repeat(4,1fr); } }
+@media (max-width:640px){ .reviews-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:420px){ .reviews-grid{ grid-template-columns:1fr; } }
+
+.pricing-section{ isolation:isolate; overflow:hidden; }
+.pricing-section::before,.pricing-section::after{
+  content:""; position:absolute; width:560px; height:560px; border-radius:50%; filter:blur(90px); z-index:-1; opacity:.5;
+}
+.pricing-section::before{ background:#EDEBFF; top:-200px; left:-160px; }
+.pricing-section::after{ background:#FFF6E9; bottom:-220px; right:-180px; }
+.pricing-grid{ display:flex; align-items:stretch; justify-content:center; gap:28px; flex-wrap:wrap; }
+.price-card{
+  position:relative; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:40px 32px 32px; width:340px; display:flex; flex-direction:column; box-shadow:var(--shadow-sm);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+.price-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-hover); border-color:#D9D8E6; }
+.price-card.is-popular{
+  background:linear-gradient(180deg,#FCFBFF 0%, var(--surface) 55%); border:2px solid #6D5CE0;
+  box-shadow:var(--shadow-lg); transform:translateY(-14px) scale(1.045); z-index:2;
+}
+.price-card.is-popular:hover{ transform:translateY(-20px) scale(1.045); box-shadow:0 30px 70px -10px rgba(79,70,229,.42); }
+.price-card.is-popular::before{
+  content:""; position:absolute; inset:-3px; border-radius:calc(var(--radius-lg) + 3px);
+  background:linear-gradient(135deg,var(--primary),#8B7CFF,var(--primary)); background-size:200% 200%;
+  z-index:-1; opacity:.55; filter:blur(14px); animation:glowShift 6s ease-in-out infinite;
+}
+@keyframes glowShift{ 0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;} }
+.badge-popular{
+  position:absolute; top:-16px; left:50%; transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; font-size:12.5px; font-weight:700;
+  letter-spacing:.05em; text-transform:uppercase; padding:8px 20px; border-radius:999px;
+  box-shadow:0 8px 20px rgba(79,70,229,.4); white-space:nowrap;
+}
+.plan-icon{ font-size:26px; margin-bottom:14px; display:block; }
+.plan-name{ font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 18px; }
+.price-card.is-popular .plan-name{ color:var(--primary); }
+.price-card.is-premium .plan-name{ color:var(--gold); }
+.price-amount{ font-family:var(--font-display); font-weight:800; font-size:40px; letter-spacing:-.02em; color:var(--ink); }
+.price-note{ font-size:13.5px; color:var(--ink-faint); margin:6px 0 28px; }
+.feature-list{ list-style:none; padding:0; margin:0 0 32px; display:flex; flex-direction:column; gap:14px; flex-grow:1; }
+.feature-list li{ display:flex; align-items:flex-start; gap:10px; font-size:14.5px; color:var(--ink); line-height:1.5; }
+.feature-list .check{ flex-shrink:0; width:20px; height:20px; border-radius:50%; background:var(--success-tint); color:var(--success); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-top:1px; }
+.price-card.is-popular .feature-list .check{ background:var(--primary-tint); color:var(--primary); }
+.price-card.is-premium .feature-list .check{ background:var(--gold-soft); color:var(--gold); }
+.feature-list li.is-unavailable{ color:var(--ink-faint); opacity:.6; }
+.feature-list .cross{ flex-shrink:0; width:20px; height:20px; border-radius:50%; background:#FBE7E7; color:#D64545; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; margin-top:1px; opacity:1; }
+.cta-btn.gold{ background:linear-gradient(135deg,#C99A2E,var(--gold)); color:#fff; border-color:transparent; box-shadow:0 12px 24px -6px rgba(184,134,11,.4); }
+.cta-btn.gold:hover{ box-shadow:0 16px 30px -6px rgba(184,134,11,.5); }
+.pricing-footnote{ text-align:center; margin-top:52px; font-size:14.5px; color:var(--ink-faint); }
+.pricing-footnote svg{ vertical-align:-3px; margin-right:6px; }
+
+@media (max-width:1080px){ .price-card.is-popular{ transform:translateY(-14px) scale(1.02); } }
+@media (max-width:760px){
+  .pricing-grid{ flex-direction:column; align-items:center; gap:40px; }
+  .price-card{ width:100%; max-width:400px; }
+  .price-card.is-popular{ order:-1; transform:scale(1.03); margin-top:8px; }
+  .price-card.is-popular:hover{ transform:scale(1.03) translateY(-4px); }
+}
+
+/* ===================================================================
+   11. FAQ
+   =================================================================== */
+.faq-list{ max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+.faq-item{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; }
+.faq-question{
+  width:100%; text-align:left; background:none; border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:20px 24px; font-family:var(--font-body); font-size:15.5px; font-weight:600; color:var(--ink);
+}
+.faq-icon{ flex-shrink:0; width:26px; height:26px; border-radius:50%; background:var(--primary-tint); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; transition:transform .3s ease; }
+.faq-item.open .faq-icon{ transform:rotate(45deg); }
+.faq-answer{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
+.faq-answer-inner{ padding:0 24px 22px; font-size:14.5px; line-height:1.7; color:var(--ink-soft); }
+
+/* ===================================================================
+   12. FINAL CTA
+   =================================================================== */
+.final-cta{
+  background:radial-gradient(120% 140% at 20% 0%, #2B2C63 0%, var(--dark-bg) 55%);
+  color:#fff; text-align:center; border-radius:0;
+}
+.final-cta h2{ font-family:var(--font-display); font-weight:800; font-size:clamp(28px,4vw,42px); margin:0 0 16px; color:#fff; }
+.final-cta p{ font-size:17px; color:var(--dark-ink-soft); max-width:520px; margin:0 auto 26px; line-height:1.65; }
+.final-highlight{
+  display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:#C9C4FF; background:rgba(124,58,237,0.18); border:1px solid rgba(124,58,237,0.35); padding:8px 18px; border-radius:999px; margin-bottom:30px;
+}
+.final-cta .btn-primary{ box-shadow:0 20px 44px -10px rgba(124,58,237,0.6); }
+.final-trust-line{ margin:20px auto 0; font-size:13px; color:var(--dark-ink-soft); }
+
+/* ===================================================================
+   13. FOOTER
+   =================================================================== */
+.site-footer{ background:var(--dark-bg); color:var(--dark-ink-soft); padding-top:70px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid var(--dark-border); }
+.footer-brand .brand{ color:#fff; }
+.footer-brand .brand-mark{ }
+.footer-tagline{ margin-top:14px; font-size:14px; color:var(--dark-ink-soft); max-width:220px; line-height:1.6; }
+.footer-col h4{ font-family:var(--font-display); font-size:13px; letter-spacing:.05em; text-transform:uppercase; color:#fff; margin:0 0 18px; }
+.footer-col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.footer-col a{ font-size:14px; color:var(--dark-ink-soft); text-decoration:none; }
+.footer-col a:hover{ color:#fff; }
+.footer-bottom{ text-align:center; padding:26px 0; font-size:13px; color:#6E7099; }
+@media (max-width:820px){
+  .footer-grid{ grid-template-columns:1fr 1fr; row-gap:36px; }
+}
+@media (max-width:520px){
+  .footer-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================= LAUNCH PRICE STRIP + TOP BAR ============================= -->
+<div class="sticky-head">
+  <div class="offer-strip">
+    <span contenteditable="true">🔥 Special Launch Price — Available for a Limited Time</span>
+    <span class="countdown-timer ct-strip" style="margin-left:12px;">
+      <span class="ct-label">Ends in</span>
+      <span class="ct-clock" data-countdown>
+        <span class="unit" data-hh>01</span>:<span class="unit" data-mm>00</span>:<span class="unit" data-ss>00</span>
+      </span>
+    </span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand"><span class="brand-mark">DS</span>Digital Skills Bundle</a>
+      <a href="#pricing" class="btn btn-primary" data-scroll>GET INSTANT ACCESS</a>
+    </div>
+  </header>
+</div>
+
+<!-- ============================= 1. HERO ============================= -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-badge" contenteditable="true">9-IN-1 DIGITAL SKILLS BUNDLE</span>
+      <span class="lifetime-badge">♾️ <span contenteditable="true">Lifetime Access — Pay Once, Learn Forever</span></span>
+      <div class="hero-tagline" contenteditable="true">Learn. Build. Grow.</div>
+      <h1 contenteditable="true">Master 9 In-Demand Digital Skills — All in One Complete Bundle</h1>
+      <p class="subhead" contenteditable="true">Learn Marketing, Web Development, SEO, Graphic Design, YouTube, Amazon, Ethical Hacking, Freelancing &amp; Ecommerce — with 6 bonus resources and lifetime access.</p>
+      <ul class="hero-points">
+        <li><span class="tick">✓</span><span contenteditable="true">9 Complete Courses</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">6 Bonus Resources</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Lifetime Access</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">₹999 Complete Bundle</span></li>
+      </ul>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary" data-scroll>GET INSTANT ACCESS</a>
+        <a href="#curriculum" class="btn btn-secondary" data-scroll>EXPLORE COURSES</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dashboard">
+        <div class="dashboard-topbar"><span></span><span></span><span></span><span class="dashboard-title">Your Learning Dashboard</span></div>
+        <div class="dashboard-grid">
+          <div class="tile active"><span class="tile-icon">📈</span><span class="tile-label">Marketing</span></div>
+          <div class="tile"><span class="tile-icon">💻</span><span class="tile-label">Web Dev</span></div>
+          <div class="tile"><span class="tile-icon">🔍</span><span class="tile-label">SEO</span></div>
+          <div class="tile"><span class="tile-icon">🎨</span><span class="tile-label">Design</span></div>
+          <div class="tile"><span class="tile-icon">▶️</span><span class="tile-label">YouTube</span></div>
+          <div class="tile"><span class="tile-icon">📦</span><span class="tile-label">Amazon</span></div>
+          <div class="tile"><span class="tile-icon">🔐</span><span class="tile-label">Ethical Hacking</span></div>
+          <div class="tile"><span class="tile-icon">💼</span><span class="tile-label">Freelancing</span></div>
+          <div class="tile"><span class="tile-icon">🛒</span><span class="tile-label">Ecommerce</span></div>
+        </div>
+        <div class="dashboard-progress">
+          <span class="p-label">Bundle progress</span>
+          <div class="p-bar"><i></i></div>
+          <span class="p-label">100%</span>
+        </div>
+      </div>
+      <div class="floating-chip chip-1">🎁 6 Bonuses</div>
+      <div class="floating-chip chip-2">⚡ Instant Access</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 2. TRUST BAR ============================= -->
+<div class="trust-bar">
+  <div class="container trust-row">
+    <div class="trust-item"><span class="tick">✓</span><span contenteditable="true">9 Complete Courses</span></div>
+    <div class="trust-item"><span class="tick">✓</span><span contenteditable="true">6 Bonus Resources</span></div>
+    <div class="trust-item"><span class="tick">✓</span><span contenteditable="true">Lifetime Access</span></div>
+    <div class="trust-item"><span class="tick">✓</span><span contenteditable="true">Instant Digital Access</span></div>
+  </div>
+</div>
+
+<!-- ============================= 3. PROBLEM -> SOLUTION ============================= -->
+<section id="problem-solution">
+  <div class="container">
+    <div class="section-head">
+      <h2 contenteditable="true">Stop Learning Random Skills. Start Building a Complete Digital Skill Set.</h2>
+      <p contenteditable="true">Most beginners jump between different courses, platforms and tutorials without a clear learning path. This bundle brings essential digital skills together in one organized learning experience.</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card old">
+        <p class="compare-title" contenteditable="true">The Old Way</p>
+        <ul class="compare-list">
+          <li contenteditable="true">Searching for separate courses</li>
+          <li contenteditable="true">Learning from scattered resources</li>
+          <li contenteditable="true">Switching between multiple platforms</li>
+          <li contenteditable="true">Paying separately for different skills</li>
+          <li contenteditable="true">No clear learning roadmap</li>
+        </ul>
+      </div>
+      <div class="compare-card smart">
+        <p class="compare-title" contenteditable="true">The Smarter Way</p>
+        <ul class="compare-list">
+          <li contenteditable="true">9 essential digital skill areas</li>
+          <li contenteditable="true">One complete bundle</li>
+          <li contenteditable="true">Organized learning experience</li>
+          <li contenteditable="true">Bonus resources included</li>
+          <li contenteditable="true">Learn at your own pace</li>
+        </ul>
+      </div>
+    </div>
+    <p class="compare-highlight" contenteditable="true">One Bundle. 9 Skills. One Simple Learning Journey.</p>
+  </div>
+</section>
+
+<!-- ============================= 4. COURSE CURRICULUM ============================= -->
+<section id="curriculum">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Curriculum</span>
+      <h2 contenteditable="true">Everything You Need to Build Your Digital Skills</h2>
+      <p contenteditable="true">Explore 9 practical skill categories included in the Digital Skills Mega Bundle.</p>
+    </div>
+    <div class="course-grid">
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">01</span><span class="course-icon">📈</span></div>
+        <h3 contenteditable="true">Marketing Courses</h3>
+        <p contenteditable="true">Learn digital marketing fundamentals, advertising concepts, content strategy and customer acquisition.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">02</span><span class="course-icon">💻</span></div>
+        <h3 contenteditable="true">Web Development Courses</h3>
+        <p contenteditable="true">Learn the fundamentals of building modern websites and web experiences.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">03</span><span class="course-icon">🔍</span></div>
+        <h3 contenteditable="true">SEO Courses</h3>
+        <p contenteditable="true">Learn keyword research, on-page SEO, off-page SEO and search optimization fundamentals.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">04</span><span class="course-icon">🎨</span></div>
+        <h3 contenteditable="true">Graphic Designing Courses</h3>
+        <p contenteditable="true">Learn design fundamentals, Canva, visual content and branding concepts.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">05</span><span class="course-icon">▶️</span></div>
+        <h3 contenteditable="true">YouTube Courses</h3>
+        <p contenteditable="true">Learn channel setup, content strategy, YouTube SEO, thumbnails and growth fundamentals.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">06</span><span class="course-icon">📦</span></div>
+        <h3 contenteditable="true">Amazon Courses</h3>
+        <p contenteditable="true">Learn Amazon selling fundamentals, product research, listings and marketplace basics.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">07</span><span class="course-icon">🔐</span></div>
+        <h3 contenteditable="true">Ethical Hacking Courses</h3>
+        <p contenteditable="true">Learn cybersecurity fundamentals, ethical security concepts and authorized testing basics.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">08</span><span class="course-icon">💼</span></div>
+        <h3 contenteditable="true">Freelancing Courses</h3>
+        <p contenteditable="true">Learn how to build a freelance profile, find clients, create proposals and develop an online service business.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="course-card">
+        <div class="course-top"><span class="course-num">09</span><span class="course-icon">🛒</span></div>
+        <h3 contenteditable="true">Ecommerce Courses</h3>
+        <p contenteditable="true">Learn ecommerce fundamentals, product research, store setup concepts and online selling strategies.</p>
+        <a href="#pricing" class="course-link" data-scroll>Explore Course <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 5. BONUS SECTION ============================= -->
+<section class="bonus-section" id="bonuses">
+  <div class="container">
+    <div class="section-head">
+      <h2 contenteditable="true">🎁 Get These Exclusive Bonus Resources</h2>
+      <p contenteditable="true">Go beyond the courses with practical resources designed to help you learn and implement faster.</p>
+    </div>
+    <div class="bonus-grid">
+
+      <div class="bonus-card">
+        <span class="bonus-flag">Bonus Included</span>
+        <h3 contenteditable="true">AI Tools Mega Guide</h3>
+        <p contenteditable="true">Discover useful AI tools and practical ways to use them for digital work.</p>
+      </div>
+
+      <div class="bonus-card">
+        <span class="bonus-flag">Bonus Included</span>
+        <h3 contenteditable="true">Freelancing Starter Kit</h3>
+        <p contenteditable="true">Ready-to-use profile, proposal and client outreach resources.</p>
+      </div>
+
+      <div class="bonus-card">
+        <span class="bonus-flag">Bonus Included</span>
+        <h3 contenteditable="true">Digital Marketing Templates</h3>
+        <p contenteditable="true">Useful planning and marketing templates for your digital projects.</p>
+      </div>
+
+      <div class="bonus-card">
+        <span class="bonus-flag">Bonus Included</span>
+        <h3 contenteditable="true">Canva Design Kit</h3>
+        <p contenteditable="true">Editable design resources for social media and business content.</p>
+      </div>
+
+      <div class="bonus-card">
+        <span class="bonus-flag">Bonus Included</span>
+        <h3 contenteditable="true">SEO Checklist</h3>
+        <p contenteditable="true">A practical checklist covering important SEO optimization steps.</p>
+      </div>
+
+      <div class="bonus-card">
+        <span class="bonus-flag">Bonus Included</span>
+        <h3 contenteditable="true">YouTube Growth Kit</h3>
+        <p contenteditable="true">Content planning and optimization resources for YouTube creators.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 6. WHO IS THIS FOR ============================= -->
+<section id="audience">
+  <div class="container">
+    <div class="section-head">
+      <h2 contenteditable="true">Who Is This Bundle For?</h2>
+      <p contenteditable="true">Designed for anyone who wants to build practical digital skills in one place.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card"><span class="audience-emoji">🎓</span><h3 contenteditable="true">Students</h3><p contenteditable="true">Build valuable digital skills alongside your education.</p></div>
+      <div class="audience-card"><span class="audience-emoji">💼</span><h3 contenteditable="true">Freelancers</h3><p contenteditable="true">Develop skills that can support your freelance journey.</p></div>
+      <div class="audience-card"><span class="audience-emoji">🚀</span><h3 contenteditable="true">Beginners</h3><p contenteditable="true">Start learning essential digital skills from one organized bundle.</p></div>
+      <div class="audience-card"><span class="audience-emoji">🧑‍💻</span><h3 contenteditable="true">Aspiring Digital Professionals</h3><p contenteditable="true">Explore multiple digital career skill areas.</p></div>
+      <div class="audience-card"><span class="audience-emoji">🛍️</span><h3 contenteditable="true">Online Business Owners</h3><p contenteditable="true">Learn skills that can support your online business.</p></div>
+      <div class="audience-card"><span class="audience-emoji">🎥</span><h3 contenteditable="true">Creators</h3><p contenteditable="true">Develop marketing, design, YouTube and ecommerce skills.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 7. HOW IT WORKS ============================= -->
+<section class="bonus-section" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <h2 contenteditable="true">Start Learning in 3 Simple Steps</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3 contenteditable="true">Pick Your Plan</h3>
+        <p contenteditable="true">Compare the Starter and Complete plans, and choose the one that matches your learning goals and budget.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3 contenteditable="true">Checkout Securely</h3>
+        <p contenteditable="true">Pay once through our secure checkout — no hidden charges, no recurring fees.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3 contenteditable="true">Get Instant Access & Start Learning</h3>
+        <p contenteditable="true">Receive your access details right away and dive into any of the 9 courses at your own pace.</p>
+        <div class="step-connector"></div>
+      </div>
+    </div>
+    <div class="steps-cta">
+      <a href="#pricing" class="btn btn-primary" data-scroll>GET INSTANT ACCESS</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 8. WHY CHOOSE ============================= -->
+<section id="why-choose">
+  <div class="container why-grid">
+    <div class="why-visual">
+      <div class="big-num">9</div>
+      <div class="big-label">Digital Skill Categories, One Bundle</div>
+      <div class="mini-row">
+        <span class="mini-pill">Marketing</span>
+        <span class="mini-pill">Design</span>
+        <span class="mini-pill">SEO</span>
+        <span class="mini-pill">Ecommerce</span>
+        <span class="mini-pill">+5 more</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-head" style="text-align:left; margin:0 0 36px;">
+        <h2 contenteditable="true">Why Learn 9 Skills in One Bundle?</h2>
+      </div>
+      <div class="benefit-list">
+        <div class="benefit-item"><span class="benefit-index">01</span><div><h3 contenteditable="true">One Complete Bundle</h3><p contenteditable="true">Access multiple digital skill categories in one organized learning experience.</p></div></div>
+        <div class="benefit-item"><span class="benefit-index">02</span><div><h3 contenteditable="true">Learn at Your Own Pace</h3><p contenteditable="true">Study according to your own schedule.</p></div></div>
+        <div class="benefit-item"><span class="benefit-index">03</span><div><h3 contenteditable="true">Multiple Skill Paths</h3><p contenteditable="true">Explore marketing, technology, design, content and ecommerce skills.</p></div></div>
+        <div class="benefit-item"><span class="benefit-index">04</span><div><h3 contenteditable="true">Practical Resources</h3><p contenteditable="true">Get additional templates, checklists and guides with the bundle.</p></div></div>
+        <div class="benefit-item"><span class="benefit-index">05</span><div><h3 contenteditable="true">Beginner Friendly</h3><p contenteditable="true">Designed to provide an accessible starting point for digital skills.</p></div></div>
+        <div class="benefit-item"><span class="benefit-index">06</span><div><h3 contenteditable="true">Flexible Learning</h3><p contenteditable="true">Learn from your preferred device whenever it suits you.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 9. VALUE STACK ============================= -->
+<section class="value-section" id="value-stack">
+  <div class="container">
+    <div class="section-head">
+      <h2 contenteditable="true">Everything You Get With The Bundle</h2>
+    </div>
+    <div class="value-box">
+      <ul class="value-list">
+        <li><span class="tick">✓</span><span contenteditable="true">Marketing Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Web Development Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">SEO Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Graphic Designing Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">YouTube Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Amazon Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Ethical Hacking Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Freelancing Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Ecommerce Course</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">AI Tools Mega Guide</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Freelancing Starter Kit</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Digital Marketing Templates</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">Canva Design Kit</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">SEO Checklist</span></li>
+        <li><span class="tick">✓</span><span contenteditable="true">YouTube Growth Kit</span></li>
+      </ul>
+      <p class="value-highlight" contenteditable="true">9 Courses + 6 Bonus Resources — One Complete Learning Bundle</p>
+      <a href="#pricing" class="btn btn-primary btn-block" data-scroll>CHOOSE YOUR PLAN</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 9B. WHY STUDENTS CHOOSE THIS BUNDLE ============================= -->
+<section class="testimonial-section" id="why-students-choose">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why This Bundle</span>
+      <h2 contenteditable="true">Why Students Choose This Bundle</h2>
+      <p contenteditable="true">Built to make learning practical digital skills simple, affordable, and self-paced.</p>
+    </div>
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card">
+        <span class="wc-icon">📚</span>
+        <h3 contenteditable="true">9 Skills, One Bundle</h3>
+        <p contenteditable="true">Instead of buying separate courses, get Marketing, Web Development, SEO, Design, YouTube, Amazon, Ethical Hacking, Freelancing and Ecommerce together in one place.</p>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="wc-icon">♾️</span>
+        <h3 contenteditable="true">Lifetime Access</h3>
+        <p contenteditable="true">Pay once and keep access to the courses and bonus resources — learn at your own pace, with no recurring subscription.</p>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="wc-icon">🎁</span>
+        <h3 contenteditable="true">6 Practical Bonus Resources</h3>
+        <p contenteditable="true">Templates, checklists and guides included with the Complete Plan to help you apply what you learn faster.</p>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="wc-icon">💬</span>
+        <h3 contenteditable="true">VIP WhatsApp Community</h3>
+        <p contenteditable="true">Complete Plan members get access to a community group to ask questions and stay updated.</p>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="wc-icon">⚡</span>
+        <h3 contenteditable="true">Instant Digital Access</h3>
+        <p contenteditable="true">No waiting — get your access details right after checkout and start learning immediately.</p>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="wc-icon">🧭</span>
+        <h3 contenteditable="true">Beginner Friendly</h3>
+        <p contenteditable="true">No prior experience needed. Each course is structured so you can start from the basics and build up.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 10. PRICING ============================= -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2 contenteditable="true">Choose Your Learning Plan</h2>
+      <p contenteditable="true">Get access to powerful digital skills and choose the plan that fits your goals.</p>
+    </div>
+
+    <div class="pricing-timer-wrap">
+      <span class="countdown-timer ct-light">
+        <span class="ct-label">⏰ Launch price ends in</span>
+        <span class="ct-clock" data-countdown>
+          <span class="unit" data-hh>01</span>:<span class="unit" data-mm>00</span>:<span class="unit" data-ss>00</span>
+        </span>
+      </span>
+    </div>
+
+    <div class="trust-strip">
+      <span class="trust-strip-item">🔒 <span contenteditable="true">Secure Checkout</span></span>
+      <span class="trust-strip-item">♾️ <span contenteditable="true">Lifetime Access</span></span>
+      <span class="trust-strip-item">⚡ <span contenteditable="true">Instant Access</span></span>
+      <span class="trust-strip-item">💬 <span contenteditable="true">VIP WhatsApp Community</span></span>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="price-card is-starter">
+        <span class="plan-icon">🟢</span>
+        <p class="plan-name" contenteditable="true">Starter</p>
+        <div><span class="price-amount" contenteditable="true">₹499</span></div>
+        <p class="price-note" contenteditable="true">One-time payment</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span><span contenteditable="true">9 Complete Courses</span></li>
+          <li class="is-unavailable"><span class="cross">✕</span><span contenteditable="true">6 Bonus Resources</span></li>
+          <li class="is-unavailable"><span class="cross">✕</span><span contenteditable="true">VIP WhatsApp Community</span></li>
+          <li class="is-unavailable"><span class="cross">✕</span><span contenteditable="true">Lifetime Access</span></li>
+          <li class="is-unavailable"><span class="cross">✕</span><span contenteditable="true">Future Updates</span></li>
+          <li class="is-unavailable"><span class="cross">✕</span><span contenteditable="true">Additional Resources</span></li>
+        </ul>
+        <!-- SYSTEME.IO CHECKOUT LINK: ₹499 Starter Plan -->
+        <a href="https://superprofile.bio/vp/🚀-master-facebook-ads-for-ecommerce-sales" class="btn btn-secondary btn-block">GET STARTER ACCESS</a>
+      </div>
+
+      <div class="price-card is-popular">
+        <span class="badge-popular">🔥 Most Popular</span>
+        <span class="plan-icon">🔥</span>
+        <p class="plan-name" contenteditable="true">Complete Plan</p>
+        <div><span class="price-amount" contenteditable="true">₹999</span></div>
+        <p class="price-note" contenteditable="true">One-time payment • Best Value</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span><span contenteditable="true">9 Complete Courses</span></li>
+          <li><span class="check">✓</span><span contenteditable="true">6 Bonus Resources</span></li>
+          <li><span class="check">✓</span><span contenteditable="true">VIP WhatsApp Community</span></li>
+          <li><span class="check">✓</span><span contenteditable="true">Lifetime Access</span></li>
+          <li><span class="check">✓</span><span contenteditable="true">Future Updates</span></li>
+          <li><span class="check">✓</span><span contenteditable="true">Additional Resources</span></li>
+        </ul>
+        <!-- SYSTEME.IO CHECKOUT LINK: ₹999 Complete Plan -->
+        <a href="https://superprofile.bio/vp/master-9-powerful-digital-skills-—-build-your-future-online" class="btn btn-primary btn-block">GET COMPLETE ACCESS</a>
+      </div>
+
+    </div>
+
+    <p class="pricing-footnote" contenteditable="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#17A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All plans include instant access to the 9-course digital skills bundle.
+    </p>
+  </div>
+</section>
+
+<!-- ============================= 10B. STUDENT REVIEWS ============================= -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Student Reviews</span>
+      <h2 contenteditable="true">What Learners Are Saying</h2>
+      <p contenteditable="true">Real feedback from students who took the leap and got the Complete Plan.</p>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <span class="review-stars">★★★★★</span>
+        <p contenteditable="true">Itni saari courses ek bundle mein milna kaafi valuable laga, especially SEO aur Marketing.</p>
+        <div class="review-person">
+          <span class="review-avatar">R</span>
+          <div><h4 contenteditable="true">Rohit Sharma</h4><span contenteditable="true">Student</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <span class="review-stars">★★★★★</span>
+        <p contenteditable="true">Checkout ke turant baad access mil gaya, koi wait nahi karna pada.</p>
+        <div class="review-person">
+          <span class="review-avatar">P</span>
+          <div><h4 contenteditable="true">Priya Verma</h4><span contenteditable="true">Freelancer</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <span class="review-stars">★★★★★</span>
+        <p contenteditable="true">Beginner hone ke bawajood courses samajhna easy raha, step by step structure achha hai.</p>
+        <div class="review-person">
+          <span class="review-avatar">A</span>
+          <div><h4 contenteditable="true">Aman Gupta</h4><span contenteditable="true">Student</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <span class="review-stars">★★★★★</span>
+        <p contenteditable="true">Bonus templates aur checklists se time bahut bacha, directly use kar liya.</p>
+        <div class="review-person">
+          <span class="review-avatar">S</span>
+          <div><h4 contenteditable="true">Sneha Iyer</h4><span contenteditable="true">Marketer</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <span class="review-stars">★★★★★</span>
+        <p contenteditable="true">WhatsApp community mein doubts turant clear ho jaate hain, kaafi helpful hai.</p>
+        <div class="review-person">
+          <span class="review-avatar">K</span>
+          <div><h4 contenteditable="true">Karan Mehta</h4><span contenteditable="true">Entrepreneur</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <span class="review-stars">★★★★★</span>
+        <p contenteditable="true">One-time payment mein lifetime access — subscription ka jhanjhat khatam.</p>
+        <div class="review-person">
+          <span class="review-avatar">N</span>
+          <div><h4 contenteditable="true">Neha Kapoor</h4><span contenteditable="true">Student</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <span class="review-stars">★★★★★</span>
+        <p contenteditable="true">Apne pace par padhna convenient hai, job ke saath bhi manage ho jaata hai.</p>
+        <div class="review-person">
+          <span class="review-avatar">V</span>
+          <div><h4 contenteditable="true">Vikas Singh</h4><span contenteditable="true">Working Professional</span></div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <span class="review-stars">★★★★★</span>
+        <p contenteditable="true">Price ke hisaab se content ki value bahut zyada hai, easily recommend karunga.</p>
+        <div class="review-person">
+          <span class="review-avatar">D</span>
+          <div><h4 contenteditable="true">Divya Rao</h4><span contenteditable="true">Student</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 11. FAQ ============================= -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2 contenteditable="true">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question"><span contenteditable="true">What is included in the Digital Skills Mega Bundle?</span><span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner" contenteditable="true">The bundle includes 9 digital skill courses — Marketing, Web Development, SEO, Graphic Designing, YouTube, Amazon, Ethical Hacking, Freelancing and Ecommerce — along with 6 bonus resources on the Complete Plan.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question"><span contenteditable="true">Is this bundle suitable for beginners?</span><span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner" contenteditable="true">Yes. Each course is structured to give you an accessible starting point, even if you have no prior experience in that skill area.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question"><span contenteditable="true">How will I get access after purchase?</span><span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner" contenteditable="true">After completing your purchase, you'll receive your access details so you can start learning right away.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question"><span contenteditable="true">Is the access lifetime?</span><span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner" contenteditable="true">Yes, on the ₹999 Complete Plan. You pay once and keep access to the courses and resources with no recurring subscription.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question"><span contenteditable="true">What is included in the ₹999 Complete Plan?</span><span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner" contenteditable="true">The Complete Plan includes all 9 courses, all 6 bonus resources, the VIP WhatsApp Community, lifetime access, future updates, and additional resources.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question"><span contenteditable="true">Is the VIP WhatsApp Community included?</span><span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner" contenteditable="true">Yes, the VIP WhatsApp Community is included with the ₹999 Complete Plan. It is not included in the ₹499 Starter Plan.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 12. FINAL CTA ============================= -->
+<section class="final-cta">
+  <div class="container">
+    <span class="final-highlight" contenteditable="true">9 COURSES • 6 BONUSES • LIFETIME ACCESS</span>
+    <h2 contenteditable="true">Ready to Build Your Digital Skill Set?</h2>
+    <p contenteditable="true">Get 9 practical digital skill courses, 6 bonus resources, and lifetime access in one complete bundle.</p>
+    <div class="final-timer-wrap">
+      <span class="countdown-timer ct-dark">
+        <span class="ct-label">⏰ Offer ends in</span>
+        <span class="ct-clock" data-countdown>
+          <span class="unit" data-hh>01</span>:<span class="unit" data-mm>00</span>:<span class="unit" data-ss>00</span>
+        </span>
+      </span>
+    </div>
+    <a href="#pricing" class="btn btn-primary" data-scroll>GET INSTANT ACCESS</a>
+    <p class="final-trust-line" contenteditable="true">Secure Checkout • Lifetime Access • Instant Access</p>
+  </div>
+</section>
+
+<!-- ============================= 13. FOOTER ============================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand"><span class="brand-mark">DS</span>Digital Skills Mega Bundle</a>
+        <p class="footer-tagline" contenteditable="true">Learn. Build. Grow.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="#curriculum">Marketing</a></li>
+          <li><a href="#curriculum">Web Development</a></li>
+          <li><a href="#curriculum">SEO</a></li>
+          <li><a href="#curriculum">Graphic Designing</a></li>
+          <li><a href="#curriculum">YouTube</a></li>
+          <li><a href="#curriculum">Amazon</a></li>
+          <li><a href="#curriculum">Ethical Hacking</a></li>
+          <li><a href="#curriculum">Freelancing</a></li>
+          <li><a href="#curriculum">Ecommerce</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#curriculum">Courses</a></li>
+          <li><a href="#bonuses">Bonuses</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:ecomjd07@gmail.com">Contact Us</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" contenteditable="true">© 2026 Digital Skills Mega Bundle. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ============================= MOBILE STICKY CTA ============================= -->
+<div class="mobile-sticky-cta">
+  <div class="msc-info">
+    <div class="msc-price">₹999 <span style="font-weight:600; font-size:12px; color:var(--ink-faint);">Lifetime</span></div>
+    <div class="msc-sub">Complete Plan</div>
+  </div>
+  <a href="#pricing" class="btn btn-primary" data-scroll>Get Access</a>
+</div>
+
+<script>
+  // Smooth scroll for every CTA / nav link with data-scroll or internal hash href
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href');
+      var target = document.querySelector(id);
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+    });
+  });
+
+  // Countdown timers — each starts fresh at 1 hour every time the page loads
+  // (so leaving and coming back automatically restarts it)
+  (function(){
+    var DURATION = 60 * 60; // 1 hour in seconds
+    var timers = document.querySelectorAll('[data-countdown]');
+    timers.forEach(function(el){
+      var remaining = DURATION;
+      var hh = el.querySelector('[data-hh]');
+      var mm = el.querySelector('[data-mm]');
+      var ss = el.querySelector('[data-ss]');
+      function pad(n){ return String(n).padStart(2,'0'); }
+      function render(){
+        var h = Math.floor(remaining/3600);
+        var m = Math.floor((remaining%3600)/60);
+        var s = remaining%60;
+        hh.textContent = pad(h);
+        mm.textContent = pad(m);
+        ss.textContent = pad(s);
+      }
+      render();
+      setInterval(function(){
+        remaining--;
+        if(remaining < 0){ remaining = DURATION; } // loop back to a fresh hour
+        render();
+      }, 1000);
+    });
+  })();
+
+  // FAQ accordion — only one open at a time
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var question = item.querySelector('.faq-question');
+    var answer = item.querySelector('.faq-answer');
+    question.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(openItem){
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-answer').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Fade-up reveal on scroll for section headings and cards
+  var revealTargets = document.querySelectorAll(
+    '.section-head, .course-card, .bonus-card, .audience-card, .step, .benefit-item, .compare-card, .price-card, .faq-item, .value-box, .review-card'
+  );
+  revealTargets.forEach(function(el){ el.classList.add('reveal'); });
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(function(el){ io.observe(el); });
+  } else {
+    revealTargets.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+</script>
+
+</body>
+</html>
